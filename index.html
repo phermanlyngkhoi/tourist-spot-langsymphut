@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>tourist spot langsymphut</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pyndenlulong Tourist Spot Langsymphut</title>
+
+  <!-- Tailwind CSS -->
+  <link href="https://unpkg.com/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet" />
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+  body {
+    background: #020b10;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* 🌈 Aurora Wave Background */
+  .aurora-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 120%, #00eaff55, transparent 60%),
+                radial-gradient(circle at 80% -20%, #9b4dff55, transparent 60%);
+    filter: blur(60px);
+    animation: auroraMove 12s ease-in-out infinite alternate;
+  }
+  @keyframes auroraMove {
+    0% { transform: translateX(-40px) translateY(20px); }
+    100% { transform: translateX(40px) translateY(-30px); }
+  }
+
+  /* 🌫 Cinematic Fog */
+  .header-fog {
+    position: absolute;
+    inset: 0;
+    background: url("https://i.imgur.com/vRZi7oS.png");
+    opacity: 0.25;
+    mix-blend-mode: screen;
+    animation: fogMove 30s linear infinite;
+  }
+  @keyframes fogMove {
+    0% { transform: translateX(-30px); }
+    100% { transform: translateX(60px); }
+  }
+
+  /* ✨ Holographic Shards */
+  .holo-shards span {
+    position: absolute;
+    width: 40px;
+    height: 80px;
+    background: linear-gradient(120deg, #00eaffaa, #ff00ff55);
+    filter: blur(10px);
+    opacity: 0.35;
+    transform: rotate(45deg);
+    animation: shardFloat 6s infinite ease-in-out;
+    border-radius: 8px;
+  }
+  @keyframes shardFloat {
+    0% { transform: translateY(0) rotate(45deg); }
+    50% { transform: translateY(-25px) rotate(50deg); }
+    100% { transform: translateY(0) rotate(45deg); }
+  }
+
+  /* ⚡ Neon Moving Border */
+  .header-neon-border {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #00f7ff, #7f00ff, #00ff99);
+    filter: drop-shadow(0 0 12px #00eaff);
+    animation: moveNeon 5s linear infinite;
+  }
+  @keyframes moveNeon {
+    0% { background-position: 0%; }
+    100% { background-position: 200%; }
+  }
+
+  /* Shooting Stars */
+  .shooting-star {
+    position: absolute;
+    width: 2px;
+    height: 60px;
+    background: linear-gradient(to bottom, white, transparent);
+    opacity: 0.8;
+    transform: rotate(45deg);
+    animation: shoot 2s linear infinite;
+  }
+  @keyframes shoot {
+    0% { transform: translate(-300px, -300px) rotate(45deg); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translate(300px, 300px) rotate(45deg); opacity: 0; }
+  }
+
+  /* Lightning FX */
+  .lightning {
+    position: absolute;
+    width: 2px;
+    height: 80px;
+    background: cyan;
+    filter: drop-shadow(0 0 8px cyan);
+    opacity: 0;
+    animation: lightningFlash 4s infinite;
+  }
+  @keyframes lightningFlash {
+    0%, 90%, 100% { opacity: 0; }
+    92% { opacity: 1; }
+  }
+
+  /* Buttons */
+  .cta-btn {
+    padding: 12px 22px;
+    border-radius: 14px;
+    background: #00f7ff;
+    color: #001;
+    font-weight: 700;
+    box-shadow: 0 0 18px #00f7ff90;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Gallery */
+  .gallery img {
+    border-radius: 18px;
+    box-shadow: 0 0 25px #00eaff50;
+    transition: 0.4s;
+  }
+  .gallery img:hover {
+    transform: scale(1.05);
+  }
+</style>
+
+</head>
+<body>
+
+<!-- SUPER CINEMATIC HEADER -->
+<header 
+  id="mainHeader" 
+  class="relative p-10 text-center fixed top-0 left-0 w-full backdrop-blur-2xl bg-white/5 z-50 shadow-xl border-b border-white/10 transition-all duration-700 overflow-hidden"
+>
+
+  <div class="aurora-bg"></div>
+  <div class="header-fog"></div>
+
+  <div class="holo-shards">
+    <span style="top:20px; left:10%;"></span>
+    <span style="top:40px; right:15%; animation-delay:1s;"></span>
+    <span style="bottom:20px; left:45%; animation-delay:2s;"></span>
+  </div>
+
+  <div class="absolute inset-0 opacity-80 pointer-events-none">
+    <div class="w-48 h-48 bg-cyan-400/30 blur-3xl rounded-full absolute -top-16 -left-8"></div>
+    <div class="w-48 h-48 bg-purple-500/30 blur-3xl rounded-full absolute -bottom-16 -right-8"></div>
+  </div>
+
+  <div class="header-neon-border"></div>
+
+  <h1 class="text-5xl md:text-7xl font-extrabold leading-tight bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent drop-shadow-[0_0_40px_rgba(0,200,255,0.8)]">
+    Pyndenlulong Tourist Spot Langsymphut
+  </h1>
+  <p class="mt-3 text-xl text-gray-300 tracking-widest drop-shadow-md">
+    Explore • Experience • Enjoy
+  </p>
+
+</header>
+
+<script>
+// Parallax
+document.addEventListener('mousemove', e => {
+  const header = document.getElementById('mainHeader');
+  const x = (window.innerWidth / 2 - e.clientX) / 40;
+  const y = (window.innerHeight / 2 - e.clientY) / 40;
+  header.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// Ambient Sound
+const audio = new Audio('https://cdn.pixabay.com/download/audio/2022/03/15/audio_8c0d0c1d11.mp3');
+audio.volume = 0.25;
+window.addEventListener('load', () => {
+  audio.play().catch(()=>{});
+});
+
+// Shooting Stars
+function spawnStar() {
+  const star = document.createElement('div');
+  star.classList.add('shooting-star');
+  star.style.top = Math.random() * 200 + 'px';
+  star.style.left = Math.random() * window.innerWidth + 'px';
+  document.body.appendChild(star);
+  setTimeout(() => star.remove(), 2000);
+}
+setInterval(spawnStar, 1800);
+
+// Lightning
+function spawnLightning() {
+  const bolt = document.createElement('div');
+  bolt.classList.add('lightning');
+  bolt.style.left = Math.random() * window.innerWidth + 'px';
+  bolt.style.top = '20px';
+  document.body.appendChild(bolt);
+  setTimeout(()=>bolt.remove(), 500);
+}
+setInterval(spawnLightning, 5000);
+
+// Header Shrink on Scroll
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('mainHeader');
+  if (window.scrollY > 50) {
+    header.style.padding = '8px 0';
+    header.style.background = 'rgba(0, 0, 0, 0.35)';
+  } else {
+    header.style.padding = '32px 0';
+    header.style.background = 'rgba(255, 255, 255, 0.05)';
+  }
+});
+
+// GSAP Animations
+gsap.from('#mainHeader h1', { duration: 1.2, y: -50, opacity: 0, ease: 'power3.out' });
+gsap.from('#mainHeader p', { duration: 1.2, y: -20, opacity: 0, delay: 0.4, ease: 'power3.out' });
+</script>
+
+<section class="p-6 mt-64">
+  <h2 class="text-2xl font-bold mb-4">Find Us</h2>
+  <div id="map" class="w-full h-64 mb-6 bg-gray-900 rounded-xl"></div>
+
+  <div class="flex gap-4">
+    <button class="cta-btn" id="directionBtn">Get Directions</button>
+    <button class="cta-btn" id="openMaps">Open in Maps</button>
+  </div>
+</section>
+
+<section class="p-6 mt-10">
+  <h2 class="text-2xl font-bold mb-4">Photo Gallery</h2>
+  <div class="gallery grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+    <img src="https://i.postimg.cc/Z058vMZB/IMG-20251204-WA0001.jpg" />
+    <img src="https://i.postimg.cc/4nx6HSZ6/IMG-20251204-WA0002.jpg" />
+    <img src="https://i.postimg.cc/t743nMyB/IMG-20251204-WA0003.jpg" />
+    <img src="https://i.postimg.cc/bdwxSB86/IMG-20251204-WA0004.jpg" />
+    <img src="https://i.postimg.cc/K48P3HFp/IMG-20251204-WA0005.jpg" />
+    <img src="https://i.postimg.cc/s1gYGNyK/IMG-20251204-WA0006.jpg" />
+    <img src="https://i.postimg.cc/hhtLQ5gH/IMG-20251204-WA0007.jpg" />
+    <img src="https://i.postimg.cc/grtvVHkN/IMG-20251204-WA0008.jpg" />
+    <img src="https://i.postimg.cc/147pGr31/IMG-20251204-WA0009.jpg" />
+    <img src="https://i.postimg.cc/4n2z6QxT/IMG-20251204-WA0010.jpg" />
+    <img src="https://i.postimg.cc/3WfgXFx5/IMG-20251204-WA0011.jpg" />
+    <img src="https://i.postimg.cc/F1CjyVHv/IMG-20251204-WA0012.jpg" />
+  </div>
+</section>
+
+<script>
+document.getElementById('openMaps').addEventListener('click', () =>
+  window.open('https://www.google.com/maps/search/?api=1&query=Pyndenlulong%20Tourist%20Spot%20Langsymphut','_blank'));
+
+document.getElementById('directionBtn').addEventListener('click', () =>
+  window.open('https://www.google.com/maps/dir/?api=1&destination=Pyndenlulong%20Tourist%20Spot%20Langsymphut','_blank'));
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
